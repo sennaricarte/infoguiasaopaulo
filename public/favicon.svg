@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b5d4e"/><path d="M32 10c-8.3 0-15 6.6-15 14.8C17 36 32 54 32 54s15-18 15-29.2C47 16.6 40.3 10 32 10z" fill="#f5b921"/><circle cx="32" cy="25" r="6.5" fill="#0b5d4e"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="icon-clip"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#icon-clip)">
+    <rect width="64" height="64" fill="#fcca02"/>
+    <path d="M32 7c-9.4 0-17 7.5-17 16.8C15 35.2 32 55 32 55s17-19.8 17-31.2C49 14.5 41.4 7 32 7z" fill="#f59e0b" opacity="0.55" transform="translate(6 6)"/>
+    <path d="M32 7c-9.4 0-17 7.5-17 16.8C15 35.2 32 55 32 55s17-19.8 17-31.2C49 14.5 41.4 7 32 7z" fill="#024f2d"/>
+    <circle cx="32" cy="24" r="7.2" fill="#fcca02"/>
+  </g>
+</svg>
