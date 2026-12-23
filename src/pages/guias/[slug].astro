@@ -1,0 +1,90 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const guias = (await getCollection('guias')).filter((g) => !g.data.draft);
+  return guias.map((guia) => ({ params: { slug: guia.id }, props: { guia } }));
+}
+
+const { guia } = Astro.props;
+const { Content } = await render(guia);
+const { title, description, autor, publishedAt, updatedAt, image, imageAlt, imageCredit, categorias, bairros } = guia.data;
+
+const todasCategorias = await getCollection('categorias');
+const todosBairros = await getCollection('bairros');
+const categoriasRelacionadas = categorias
+  .map((slug) => todasCategorias.find((c) => c.id === slug))
+  .filter(Boolean);
+const bairrosRelacionados = bairros
+  .map((slug) => todosBairros.find((b) => b.id === slug))
+  .filter(Boolean);
+
+const formatarData = (d: Date) =>
+  d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// imageCredit guarda "Foto: Autor / Wikimedia Commons (licença) — URL da página do arquivo";
+// a URL vira link e o restante fica como texto visível do crédito.
+const creditoUrl = imageCredit?.match(/https?:\/\/\S+/)?.[0];
+const creditoTexto = imageCredit?.replace(/\s*[—-]\s*https?:\/\/\S+/, '').trim();
+
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'pt-BR',
+  author: { '@type': 'Organization', name: autor, url: SITE.url },
+  publisher: { '@id': `${SITE.url}/#organizacao` },
+  datePublished: publishedAt.toISOString(),
+  ...(updatedAt ? { dateModified: updatedAt.toISOString() } : {}),
+  ...(image ? { image } : {}),
+  mainEntityOfPage: canonical,
+};
+---
+<BaseLayout title={title} description={description} image={image} type="article">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <article class="pagina">
+    <p class="migalhas"><a href="/">Início</a> › <a href="/guias/">Guias</a> › {title}</p>
+    <h1>{title}</h1>
+    <p class="meta">
+      Por {autor} · Publicado em <time datetime={publishedAt.toISOString()}>{formatarData(publishedAt)}</time>
+      {updatedAt && <> · Atualizado em <time datetime={updatedAt.toISOString()}>{formatarData(updatedAt)}</time></>}
+    </p>
+    {image && (
+      <figure class="foto-guia">
+        <img src={image} alt={imageAlt ?? title} loading="eager" />
+        {(imageAlt || creditoTexto) && (
+          <figcaption>
+            {imageAlt && <>{imageAlt}. </>}
+            {creditoTexto && (creditoUrl ? <a href={creditoUrl} rel="noopener">{creditoTexto}</a> : creditoTexto)}
+          </figcaption>
+        )}
+      </figure>
+    )}
+    <Content />
+
+    {(categoriasRelacionadas.length > 0 || bairrosRelacionados.length > 0) && (
+      <>
+        <h2>Continue explorando</h2>
+        <ul>
+          {categoriasRelacionadas.map((c) => (
+            <li><a href={`/categoria/${c.id}/`}>{c.data.nome} em São Paulo</a></li>
+          ))}
+          {bairrosRelacionados.map((b) => (
+            <li><a href={`/bairro/${b.id}/`}>Guia do bairro {b.data.nome}</a></li>
+          ))}
+          <li><a href="/guias/">Todos os guias do Info Guia São Paulo</a></li>
+        </ul>
+      </>
+    )}
+  </article>
+  <style>
+    .foto-guia { margin: 1.2rem 0 1.6rem; }
+    .foto-guia img { width: 100%; height: auto; max-height: 440px; object-fit: cover; border-radius: 12px; display: block; }
+    .foto-guia figcaption { font-size: .82rem; color: var(--cinza); margin-top: .45rem; }
+    .foto-guia figcaption a { color: var(--cinza); text-decoration: underline; }
+  </style>
+</BaseLayout>

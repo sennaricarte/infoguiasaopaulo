@@ -1,14 +1,45 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const guias = (await getCollection('guias'))
+  .filter((g) => !g.data.draft)
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+
+const formatarData = (d: Date) =>
+  d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <BaseLayout title="Guias de São Paulo" description="Guias editoriais do Info Guia São Paulo: onde ir, o que fazer e como resolver na cidade, por bairro e categoria.">
-  <article class="pagina">
-    <p class="migalhas"><a href="/">Início</a> › Guias</p>
-    <h1>Guias de São Paulo</h1>
-    <p class="lead">Guias editoriais da cidade — onde ir, o que fazer e como resolver, por bairro e categoria.</p>
+  <p class="migalhas"><a href="/">Início</a> › Guias</p>
+  <h1>Guias de São Paulo</h1>
+  <p class="lead">Guias editoriais da cidade — onde ir, o que fazer e como resolver, por bairro e categoria. Cada guia entra em lote revisado, com fontes indicadas.</p>
+
+  {guias.length === 0 ? (
     <div class="vazio">
       <p><strong>Primeiros guias em produção.</strong> Eles entram em lotes revisados, com fontes indicadas e links para as categorias e bairros relacionados. Nada de texto gerado em massa sem revisão.</p>
       <p>Enquanto isso, explore as <a href="/categorias/">categorias</a> e os <a href="/bairros/">bairros</a> do guia.</p>
     </div>
-  </article>
+  ) : (
+    <div class="grade">
+      {guias.map((guia) => (
+        <article class="card guia-card">
+          {guia.data.image && (
+            <a href={`/guias/${guia.id}/`}>
+              <img src={guia.data.image} alt={guia.data.imageAlt ?? guia.data.title} loading="lazy" />
+            </a>
+          )}
+          <p class="meta"><time datetime={guia.data.publishedAt.toISOString()}>{formatarData(guia.data.publishedAt)}</time></p>
+          <h3><a href={`/guias/${guia.id}/`}>{guia.data.title}</a></h3>
+          <p>{guia.data.description}</p>
+        </article>
+      ))}
+    </div>
+  )}
+  <style>
+    .guia-card { padding: 0; overflow: hidden; }
+    .guia-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .guia-card .meta, .guia-card h3, .guia-card p { margin-left: 1rem; margin-right: 1rem; }
+    .guia-card .meta { margin-top: .8rem; }
+    .guia-card p:last-child { margin-bottom: 1rem; }
+  </style>
 </BaseLayout>

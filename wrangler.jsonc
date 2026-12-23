@@ -10,5 +10,8 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Preview por PR no Workers Builds (wrangler preview exige o bloco previews)
+  "preview_urls": true,
+  "previews": {}
 }
