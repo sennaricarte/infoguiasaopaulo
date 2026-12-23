@@ -54,6 +54,7 @@ const guias = defineCollection({
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
     image: z.string().optional(),
+    imageAlt: z.string().optional(),
     imageCredit: z.string().optional(),
     categorias: z.array(z.string()).default([]),
     bairros: z.array(z.string()).default([]),
