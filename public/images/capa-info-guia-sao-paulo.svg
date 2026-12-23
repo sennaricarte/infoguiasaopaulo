@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0b5d4e"/><rect y="520" width="1200" height="110" fill="#f5b921"/><path d="M170 120c-52 0-94 41-94 92 0 70 94 182 94 182s94-112 94-182c0-51-42-92-94-92z" fill="#f5b921"/><circle cx="170" cy="213" r="40" fill="#0b5d4e"/><text x="320" y="270" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="700" fill="#ffffff">Info Guia</text><text x="324" y="360" font-family="Arial,Helvetica,sans-serif" font-size="58" font-weight="600" letter-spacing="10" fill="#f5b921">SÃO PAULO</text><text x="324" y="440" font-family="Arial,Helvetica,sans-serif" font-size="34" fill="#d9efe8">Empresas, bairros e agenda da cidade</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#024f2d"/>
+  <defs>
+    <clipPath id="icon-clip"><rect x="150" y="175" width="280" height="280" rx="62"/></clipPath>
+  </defs>
+  <g clip-path="url(#icon-clip)">
+    <rect x="150" y="175" width="280" height="280" fill="#fcca02"/>
+    <path d="M290 206c-41 0-74 32.7-74 73.2C216 329.4 290 417 290 417s74-87.6 74-137.8c0-40.5-33-73.2-74-73.2z" fill="#f59e0b" opacity="0.55" transform="translate(27 27)"/>
+    <path d="M290 206c-41 0-74 32.7-74 73.2C216 329.4 290 417 290 417s74-87.6 74-137.8c0-40.5-33-73.2-74-73.2z" fill="#024f2d"/>
+    <circle cx="290" cy="280" r="31" fill="#fcca02"/>
+  </g>
+  <text x="485" y="320" font-family="Arial,Helvetica,sans-serif" font-size="104" font-weight="800" fill="#ffffff">Info Guia</text>
+  <text x="489" y="415" font-family="Arial,Helvetica,sans-serif" font-size="68" font-weight="800" letter-spacing="13" fill="#fcca02">SÃO PAULO</text>
+  <text x="489" y="485" font-family="Arial,Helvetica,sans-serif" font-size="34" fill="#d9efe8">Empresas, bairros e agenda da cidade</text>
+</svg>
