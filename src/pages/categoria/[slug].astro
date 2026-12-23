@@ -1,6 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CardEmpresa from '../../components/CardEmpresa.astro';
+import CardValidacao from '../../components/CardValidacao.astro';
+import cardsValidacao from '../../data/cards-validacao.json';
+import { COMBINACOES_ANCORA, ordenarEmpresas, ordenarPorNome } from '../../lib/empresas';
 
 export async function getStaticPaths() {
   const categorias = await getCollection('categorias');
@@ -8,28 +12,80 @@ export async function getStaticPaths() {
 }
 const { categoria } = Astro.props;
 const { Content } = await render(categoria);
-const empresas = (await getCollection('empresas')).filter(
-  (e) => e.data.categoria === categoria.id && e.data.status === 'publicada',
+
+const bairros = await getCollection('bairros');
+const nomeBairro = (slug: string) => bairros.find((b) => b.id === slug)?.data.nome ?? slug;
+
+const empresas = ordenarEmpresas(
+  (await getCollection('empresas')).filter(
+    (e) =>
+      e.data.status === 'publicada' &&
+      (e.data.categoria === categoria.id ||
+        (e.data.categoriasSecundarias ?? []).includes(categoria.id)),
+  ),
 );
+const emValidacao = ordenarPorNome(cardsValidacao.filter((c) => c.categoria === categoria.id));
+const combinacoes = COMBINACOES_ANCORA.filter((c) => c.categoria === categoria.id);
+const total = empresas.length + emValidacao.length;
 ---
 <BaseLayout title={`${categoria.data.nome} em São Paulo`} description={categoria.data.descricao}>
   <p class="migalhas"><a href="/">Início</a> › <a href="/categorias/">Categorias</a> › {categoria.data.nome}</p>
   <h1>{categoria.data.nome} em São Paulo</h1>
   <article class="pagina"><Content /></article>
-  {empresas.length === 0 ? (
+
+  {combinacoes.length > 0 && (
+    <p>
+      {combinacoes.map((c) => (
+        <a class="cta" href={`/categoria/${c.categoria}/${c.bairro}/`}>
+          {categoria.data.nome} em {nomeBairro(c.bairro)}
+        </a>
+      ))}
+    </p>
+  )}
+
+  {total === 0 ? (
     <div class="vazio">
       <p><strong>Empresas em cadastro.</strong> Estamos validando os primeiros cadastros desta categoria. Só publicamos empresa com dados completos e conferidos — nada de lista inventada.</p>
       <p>Tem uma empresa nesta categoria? <a href="/cadastre-sua-empresa/">Cadastre sua empresa</a> para entrar nos primeiros lotes.</p>
     </div>
   ) : (
-    <div class="grade">
-      {empresas.map((e) => (
-        <div class="card">
-          <h3>{e.data.nome}</h3>
-          <p class="meta">{e.data.bairro} · {e.data.telefone}</p>
-          <p>{e.data.descricao}</p>
-        </div>
-      ))}
-    </div>
+    <>
+      <h2>Empresas cadastradas</h2>
+      <p class="meta">
+        {empresas.length} {empresas.length === 1 ? 'cadastro completo' : 'cadastros completos'}
+        {emValidacao.length > 0 && <> · {emValidacao.length} em validação</>}.
+        Ordem por completude do cadastro e alfabética; destaque pago, quando houver, é identificado.
+      </p>
+      <div class="grade">
+        {empresas.map((e) => (
+          <CardEmpresa
+            slug={e.id}
+            nome={e.data.nome}
+            bairroNome={nomeBairro(e.data.bairro)}
+            notaLocalizacao={e.data.notaLocalizacao}
+            descricao={e.data.descricao}
+            telefone={e.data.telefone}
+            whatsapp={e.data.whatsapp}
+            destaque={e.data.destaque}
+          />
+        ))}
+        {emValidacao.map((c) => (
+          <CardValidacao
+            nome={c.nome}
+            bairroNome={nomeBairro(c.bairro)}
+            telefone={c.telefone}
+            whatsapp={c.whatsapp}
+            site={c.site}
+            falta={c.falta}
+          />
+        ))}
+      </div>
+      <p>
+        Sua empresa é desta categoria e ainda não está aqui?
+        <a href="/cadastre-sua-empresa/">Cadastre sua empresa</a> — é gratuito.
+        Viu um dado incorreto em algum cadastro? Fale com o Info Guia no
+        <a href="https://wa.me/5511961485763?text=Ol%C3%A1!%20Quero%20corrigir%20um%20cadastro%20no%20Info%20Guia%20S%C3%A3o%20Paulo." target="_blank" rel="noopener">WhatsApp (11) 96148-5763</a>.
+      </p>
+    </>
   )}
 </BaseLayout>

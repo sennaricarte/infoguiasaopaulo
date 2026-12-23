@@ -1,0 +1,83 @@
+[
+  {
+    "nome": "Hidro Pragas Dedetizadora e Desentupidora",
+    "categoria": "desentupidoras-e-encanadores",
+    "bairro": "centro",
+    "telefone": "(11) 93805-3333",
+    "whatsapp": "(11) 93805-3333",
+    "site": "https://hidropragas.com.br/",
+    "falta": "Confirmação explícita de atendimento ao Centro"
+  },
+  {
+    "nome": "Astral Instaladora",
+    "categoria": "eletricistas",
+    "bairro": "tatuape",
+    "telefone": "(11) 2294-3300",
+    "whatsapp": null,
+    "site": "https://astralinstaladora.com.br/",
+    "falta": "Confirmação de atendimento ao Tatuapé"
+  },
+  {
+    "nome": "Bicchieri Cucina e Bar",
+    "categoria": "restaurantes",
+    "bairro": "pinheiros",
+    "telefone": "(11) 3076-8209",
+    "whatsapp": "(11) 93737-8888",
+    "site": "https://www.bicchiericucina.com.br/",
+    "falta": "horário de funcionamento em fonte oficial"
+  },
+  {
+    "nome": "Hirá Ramen Izakaya",
+    "categoria": "restaurantes",
+    "bairro": "pinheiros",
+    "telefone": "(11) 96621-3935",
+    "whatsapp": null,
+    "site": "https://hiraramenizakaya.com.br/hira-ramen-izakaya/",
+    "falta": "horário de funcionamento em texto oficial"
+  },
+  {
+    "nome": "TopStop",
+    "categoria": "oficinas-mecanicas",
+    "bairro": "lapa",
+    "telefone": "3877-5555",
+    "whatsapp": null,
+    "site": "https://topstop.com.br/",
+    "falta": "horário de funcionamento em fonte oficial"
+  },
+  {
+    "nome": "Centro Veterinário dos Bichos (CVB)",
+    "categoria": "pet-shops-e-veterinarias",
+    "bairro": "santo-amaro",
+    "telefone": "(11) 99153-5694",
+    "whatsapp": null,
+    "site": null,
+    "falta": "horário atual no novo endereço; site oficial"
+  },
+  {
+    "nome": "Galpão do Imóvel",
+    "categoria": "imobiliarias",
+    "bairro": "moema",
+    "telefone": "(11) 2306-7071",
+    "whatsapp": null,
+    "site": "http://galpaodoimovel.com.br/",
+    "falta": "horário de atendimento"
+  },
+  {
+    "nome": "Imobiliária Nova São Paulo - Unidade Moema",
+    "categoria": "imobiliarias",
+    "bairro": "moema",
+    "telefone": "(11) 97704-4343",
+    "whatsapp": null,
+    "site": "https://www.novasaopaulo.com.br/administracao-de-imoveis",
+    "falta": "horário completo da unidade Moema"
+  },
+  {
+    "nome": "Julio Barboza Imóveis",
+    "categoria": "imobiliarias",
+    "bairro": "moema",
+    "telefone": "(11) 5051-2366",
+    "whatsapp": null,
+    "site": "https://www.juliobarboza.com.br/",
+    "falta": "horário de atendimento"
+  }
+]

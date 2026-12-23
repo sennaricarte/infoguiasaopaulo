@@ -10,12 +10,20 @@ const empresas = defineCollection({
   schema: z.object({
     nome: z.string(),
     categoria: z.string(),
+    // Categorias secundárias: a empresa tem uma página só (categoria
+    // principal), mas pode aparecer como card nas secundárias.
+    categoriasSecundarias: z.array(z.string()).default([]),
     bairro: z.string(),
     endereco: z.string().optional(),
     areaAtendimento: z.string().optional(),
+    // Ressalva honesta de localização (sede vs área, enquadramento de bairro).
+    notaLocalizacao: z.string().optional(),
     telefone: z.string(),
     whatsapp: z.string().optional(),
     site: z.string().url().optional(),
+    instagram: z.string().url().optional(),
+    // Fonte pública oficial de onde os dados foram conferidos.
+    fonteUrl: z.string().url().optional(),
     horario: z.string(),
     descricao: z.string().min(300),
     destaque: z.boolean().default(false),

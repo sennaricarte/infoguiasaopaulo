@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const bairros = (await getCollection('bairros')).sort((a, b) => a.data.ordem - b.data.ordem);
 ---
-<BaseLayout title="Bairros de São Paulo" description="Guias dos bairros e regiões de São Paulo no Info Guia: Centro, Pinheiros, Moema, Vila Mariana, Lapa, Santana, Tatuapé, Itaquera, Santo Amaro e Campo Limpo.">
+<BaseLayout title="Bairros de São Paulo" description="Guias dos bairros e regiões de São Paulo no Info Guia: Centro, Pinheiros, Moema, Vila Mariana, Lapa, Santana, Tatuapé, Itaquera, Santo Amaro, Campo Limpo e Higienópolis.">
   <p class="migalhas"><a href="/">Início</a> › Bairros</p>
   <h1>Bairros e regiões</h1>
   <p class="lead">O guia nasce cobrindo as principais regiões da cidade. Cada bairro ganha página própria com empresas, serviços e guias locais.</p>

@@ -1,0 +1,160 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../lib/site';
+import {
+  WHATSAPP_GUIA_EXIBICAO,
+  linkCorrecao,
+  telHref,
+  tipoSchema,
+  waHref,
+  combinacaoAncora,
+} from '../../lib/empresas';
+
+export async function getStaticPaths() {
+  const empresas = (await getCollection('empresas')).filter(
+    (e) => e.data.status === 'publicada',
+  );
+  return empresas.map((empresa) => ({ params: { slug: empresa.id }, props: { empresa } }));
+}
+
+const { empresa } = Astro.props;
+const d = empresa.data;
+
+const categorias = await getCollection('categorias');
+const bairros = await getCollection('bairros');
+const categoria = categorias.find((c) => c.id === d.categoria);
+const categoriasSecundarias = (d.categoriasSecundarias ?? [])
+  .map((slug) => categorias.find((c) => c.id === slug))
+  .filter(Boolean);
+const bairro = bairros.find((b) => b.id === d.bairro);
+const combinacao = combinacaoAncora(d.categoria, d.bairro);
+
+const tel = telHref(d.telefone);
+const wa = waHref(d.whatsapp);
+const correcao = linkCorrecao(d.nome);
+
+const formatarData = (data: Date) =>
+  data.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const empresaSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': tipoSchema(d.categoria, empresa.id),
+  name: d.nome,
+  description: d.descricao,
+  url: canonical,
+  telephone: d.telefone,
+  ...(d.site ? { sameAs: [d.site] } : {}),
+  ...(d.endereco
+    ? {
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: d.endereco,
+          addressLocality: 'São Paulo',
+          addressRegion: 'SP',
+          addressCountry: 'BR',
+        },
+      }
+    : {}),
+  ...(d.areaAtendimento ? { areaServed: d.areaAtendimento } : {}),
+  // Sem aggregateRating, sem geo e sem openingHours estruturado:
+  // só entra no schema o que o cadastro sustenta com segurança.
+};
+
+const metaDescricao = d.descricao.length > 155 ? `${d.descricao.slice(0, 152).trimEnd()}…` : d.descricao;
+---
+<BaseLayout
+  title={`${d.nome} — ${categoria?.data.nome ?? 'Empresa'} em ${bairro?.data.nome ?? 'São Paulo'}`}
+  description={metaDescricao}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(empresaSchema)} />
+  <article class="pagina">
+    <p class="migalhas">
+      <a href="/">Início</a> › <a href="/categorias/">Categorias</a> ›
+      {categoria && <a href={`/categoria/${categoria.id}/`}>{categoria.data.nome}</a>} › {d.nome}
+    </p>
+    <h1>{d.nome}</h1>
+    <p class="meta">
+      {categoria && <a href={`/categoria/${categoria.id}/`}>{categoria.data.nome}</a>}
+      {categoriasSecundarias.map((c) => (
+        <> · também em <a href={`/categoria/${c.id}/`}>{c.data.nome}</a></>
+      ))}
+      {bairro && <> · <a href={`/bairro/${bairro.id}/`}>{bairro.data.nome}</a>, São Paulo</>}
+      {d.destaque && <> · <strong>Destaque patrocinado</strong></>}
+    </p>
+
+    <p class="lead">{d.descricao}</p>
+
+    <h2>Contato e atendimento</h2>
+    <ul class="dados">
+      {d.endereco && <li><strong>Endereço:</strong> {d.endereco}</li>}
+      {d.areaAtendimento && <li><strong>Área de atendimento:</strong> {d.areaAtendimento}</li>}
+      {d.notaLocalizacao && <li><strong>Localização:</strong> {d.notaLocalizacao}</li>}
+      <li>
+        <strong>Telefone:</strong>{' '}
+        {tel ? <a href={tel}>{d.telefone}</a> : d.telefone}
+        {wa && d.whatsapp && (
+          <> · <strong>WhatsApp:</strong> <a href={wa} target="_blank" rel="noopener">{d.whatsapp}</a></>
+        )}
+      </li>
+      <li><strong>Horário / atendimento:</strong> {d.horario}</li>
+      {d.site && (
+        <li>
+          <strong>Site oficial:</strong>{' '}
+          <a href={d.site} target="_blank" rel="noopener">{d.site.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>
+        </li>
+      )}
+      {d.instagram && (
+        <li>
+          <strong>Instagram:</strong>{' '}
+          <a href={d.instagram} target="_blank" rel="noopener">
+            @{d.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/$/, '')}
+          </a>
+        </li>
+      )}
+    </ul>
+    <p class="meta">
+      Confirme telefone, horário e endereço diretamente com a empresa antes de ir — os dados
+      podem mudar sem aviso.
+      {d.atualizadoEm && <> Cadastro atualizado em {formatarData(d.atualizadoEm)}.</>}
+    </p>
+
+    <div class="correcao">
+      <p>
+        <strong>É sua empresa ou viu um dado incorreto?</strong> Fale com o Info Guia no WhatsApp
+        para corrigir, completar ou remover este cadastro:
+        <a href={correcao} target="_blank" rel="noopener">{WHATSAPP_GUIA_EXIBICAO}</a>.
+      </p>
+      <p class="meta">
+        Dados públicos do site oficial da empresa, conferidos em 23/12/2026.
+        {d.fonteUrl && <> Fonte: <a href={d.fonteUrl} target="_blank" rel="noopener">página oficial consultada</a>.</>}
+        {' '}Destaque pago, quando houver, é sempre identificado como patrocinado.
+      </p>
+    </div>
+
+    <h2>Continue explorando</h2>
+    <ul>
+      {combinacao && categoria && bairro && (
+        <li>
+          <a href={`/categoria/${categoria.id}/${bairro.id}/`}>
+            {categoria.data.nome} em {bairro.data.nome}
+          </a>
+        </li>
+      )}
+      {categoria && <li><a href={`/categoria/${categoria.id}/`}>{categoria.data.nome} em São Paulo</a></li>}
+      {bairro && <li><a href={`/bairro/${bairro.id}/`}>Guia do bairro {bairro.data.nome}</a></li>}
+      <li><a href="/cadastre-sua-empresa/">Cadastre sua empresa no Info Guia</a></li>
+    </ul>
+  </article>
+  <style>
+    .dados { list-style: none; padding: 0; margin: 0 0 1rem; }
+    .dados li { padding: .45rem 0; border-bottom: 1px solid var(--linha); }
+    .correcao {
+      border: 1px solid #b9d2c8; border-radius: 12px; padding: 1rem 1.2rem;
+      background: var(--fundo-suave); margin: 1.6rem 0;
+    }
+    .correcao p { margin: 0 0 .5rem; }
+    .correcao p:last-child { margin-bottom: 0; }
+  </style>
+</BaseLayout>

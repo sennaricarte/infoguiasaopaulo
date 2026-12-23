@@ -7,7 +7,7 @@ const categorias = (await getCollection('categorias')).sort((a, b) => a.data.ord
 <BaseLayout title="Categorias" description="Categorias de empresas e profissionais do Info Guia São Paulo: serviços residenciais, saúde, beleza, gastronomia e mais, por bairro.">
   <p class="migalhas"><a href="/">Início</a> › Categorias</p>
   <h1>Categorias</h1>
-  <p class="lead">Empresas e profissionais de São Paulo organizados por categoria. Os primeiros cadastros estão em validação e serão publicados em lotes.</p>
+  <p class="lead">Empresas e profissionais de São Paulo organizados por categoria. Os primeiros cadastros já estão publicados por categoria e bairro, com canal de correção em cada página.</p>
   <div class="grade">
     {categorias.map((c) => (
       <div class="card">

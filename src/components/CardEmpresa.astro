@@ -1,0 +1,38 @@
+---
+import { telHref, waHref } from '../lib/empresas';
+
+interface Props {
+  slug: string;
+  nome: string;
+  bairroNome: string;
+  categoriaNome?: string;
+  notaLocalizacao?: string;
+  descricao: string;
+  telefone: string;
+  whatsapp?: string;
+  destaque?: boolean;
+}
+const { slug, nome, bairroNome, categoriaNome, notaLocalizacao, descricao, telefone, whatsapp, destaque } =
+  Astro.props;
+const tel = telHref(telefone);
+const wa = waHref(whatsapp);
+const resumo = descricao.length > 190 ? `${descricao.slice(0, 187).trimEnd()}…` : descricao;
+---
+<div class="card">
+  <h3><a href={`/empresa/${slug}/`}>{nome}</a></h3>
+  <p class="meta">
+    {categoriaNome && <>{categoriaNome} · </>}{bairroNome}
+    {destaque && <> · <strong>Destaque patrocinado</strong></>}
+  </p>
+  {notaLocalizacao && <p class="meta">{notaLocalizacao}</p>}
+  <p>{resumo}</p>
+  <p class="acoes">
+    {tel ? <a href={tel}>{telefone}</a> : <span>{telefone}</span>}
+    {wa && <> · <a href={wa} target="_blank" rel="noopener">WhatsApp</a></>}
+    {' · '}<a href={`/empresa/${slug}/`}>Ver cadastro</a>
+  </p>
+</div>
+<style>
+  .acoes { font-size: .92rem; }
+  .acoes a { font-weight: 600; }
+</style>
