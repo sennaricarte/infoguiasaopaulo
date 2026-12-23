@@ -1,17 +1,352 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const categorias = (await getCollection('categorias')).sort(
+  (a, b) => a.data.ordem - b.data.ordem,
+);
+const bairros = (await getCollection('bairros')).sort(
+  (a, b) => a.data.ordem - b.data.ordem,
+);
+
+const WHATSAPP = '5511961485763';
+const whatsappDireto = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
+  'Olá! Quero cadastrar minha empresa no Info Guia São Paulo.',
+)}`;
 ---
-<BaseLayout title="Cadastre sua empresa" description="Cadastre sua empresa no Info Guia São Paulo: perfil gratuito por categoria e bairro, publicado após validação dos dados.">
+
+<BaseLayout
+  title="Cadastre sua empresa"
+  description="Cadastre sua empresa no Info Guia São Paulo: perfil gratuito por categoria e bairro, enviado pelo WhatsApp e publicado após validação dos dados."
+>
   <article class="pagina">
     <p class="migalhas"><a href="/">Início</a> › Cadastre sua empresa</p>
     <h1>Cadastre sua empresa</h1>
-    <p class="lead">O cadastro no Info Guia São Paulo é gratuito. Sua empresa aparece na categoria e no bairro certos, para quem procura serviço local na cidade.</p>
+    <p class="lead">
+      O cadastro no Info Guia São Paulo é gratuito. Preencha os dados abaixo e
+      envie pelo WhatsApp: sua empresa aparece na categoria e no bairro
+      certos, para quem procura serviço local na cidade.
+    </p>
+
     <h2>Como funciona</h2>
-    <p>1. Você envia os dados da empresa: nome, categoria, bairro, endereço ou área de atendimento, telefone/WhatsApp, horário e uma descrição do que a empresa faz.</p>
-    <p>2. Nossa equipe valida o cadastro. Só publicamos empresa com dados completos e conferidos — é isso que mantém o guia confiável para quem busca e para quem anuncia.</p>
-    <p>3. Com o cadastro completo, a empresa ganha card na categoria e, nos lotes seguintes, página própria no guia.</p>
-    <div class="vazio">
-      <p><strong>Formulário de cadastro em implantação.</strong> O canal oficial de envio (formulário/e-mail) será publicado nesta página no lançamento do diretório. Contato a definir — não envie dados para canais não oficiais.</p>
-    </div>
+    <p>
+      1. Você preenche o formulário e toca em enviar: os dados viram uma
+      mensagem pronta no WhatsApp do Info Guia São Paulo — é só confirmar o
+      envio por lá.
+    </p>
+    <p>
+      2. Nossa equipe valida o cadastro. Só publicamos empresa com dados
+      completos e conferidos — é isso que mantém o guia confiável para quem
+      busca e para quem anuncia. O envio não garante publicação imediata nem
+      posição no Google.
+    </p>
+    <p>
+      3. Com o cadastro completo, a empresa ganha card na categoria e, nos
+      lotes seguintes, página própria no guia.
+    </p>
+
+    <h2>Dados da empresa</h2>
+    <form id="form-cadastro" novalidate>
+      <div class="campo">
+        <label for="nome">Nome da empresa *</label>
+        <input id="nome" name="nome" type="text" autocomplete="organization" required />
+        <p class="erro" id="erro-nome" hidden>Informe o nome da empresa.</p>
+      </div>
+
+      <div class="campo-duplo">
+        <div class="campo">
+          <label for="categoria">Categoria *</label>
+          <select id="categoria" name="categoria" required>
+            <option value="">Selecione…</option>
+            {categorias.map((c) => <option value={c.data.nome}>{c.data.nome}</option>)}
+            <option value="__outra">Outra categoria</option>
+          </select>
+          <p class="erro" id="erro-categoria" hidden>Selecione a categoria.</p>
+        </div>
+        <div class="campo" id="campo-categoria-outra" hidden>
+          <label for="categoria-outra">Qual categoria? *</label>
+          <input id="categoria-outra" name="categoria-outra" type="text" />
+          <p class="erro" id="erro-categoria-outra" hidden>Informe a categoria.</p>
+        </div>
+      </div>
+
+      <div class="campo-duplo">
+        <div class="campo">
+          <label for="bairro">Bairro *</label>
+          <select id="bairro" name="bairro" required>
+            <option value="">Selecione…</option>
+            {bairros.map((b) => <option value={b.data.nome}>{b.data.nome}</option>)}
+            <option value="__outro">Outro bairro</option>
+          </select>
+          <p class="erro" id="erro-bairro" hidden>Selecione o bairro.</p>
+        </div>
+        <div class="campo" id="campo-bairro-outro" hidden>
+          <label for="bairro-outro">Qual bairro? *</label>
+          <input id="bairro-outro" name="bairro-outro" type="text" />
+          <p class="erro" id="erro-bairro-outro" hidden>Informe o bairro.</p>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="endereco">Endereço ou área de atendimento *</label>
+        <input
+          id="endereco"
+          name="endereco"
+          type="text"
+          autocomplete="street-address"
+          placeholder="Ex.: Rua Exemplo, 123 – Pinheiros, ou “atende toda a Zona Oeste”"
+          required
+        />
+        <p class="erro" id="erro-endereco" hidden>
+          Informe o endereço ou a área de atendimento.
+        </p>
+      </div>
+
+      <div class="campo-duplo">
+        <div class="campo">
+          <label for="telefone">Telefone / WhatsApp da empresa *</label>
+          <input
+            id="telefone"
+            name="telefone"
+            type="tel"
+            autocomplete="tel"
+            inputmode="tel"
+            placeholder="(11) 90000-0000"
+            required
+          />
+          <p class="erro" id="erro-telefone" hidden>
+            Informe um telefone válido com DDD.
+          </p>
+        </div>
+        <div class="campo">
+          <label for="horario">Horário ou forma de atendimento *</label>
+          <input
+            id="horario"
+            name="horario"
+            type="text"
+            placeholder="Ex.: seg a sex, 8h às 18h; urgências 24h"
+            required
+          />
+          <p class="erro" id="erro-horario" hidden>
+            Informe o horário ou a forma de atendimento.
+          </p>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="site">Site ou Instagram (opcional)</label>
+        <input id="site" name="site" type="text" placeholder="Ex.: instagram.com/suaempresa" />
+      </div>
+
+      <div class="campo">
+        <label for="descricao">Descrição da empresa *</label>
+        <textarea
+          id="descricao"
+          name="descricao"
+          rows="6"
+          placeholder="Conte o que a empresa faz, para quem, diferenciais e serviços principais. Descrições completas (a partir de ~300 caracteres) têm mais chance de virar página própria no guia."
+          required></textarea>
+        <p class="contador" id="contador-descricao" aria-live="polite">
+          0 caracteres — o ideal é a partir de 300.
+        </p>
+        <p class="erro" id="erro-descricao" hidden>
+          Escreva uma descrição um pouco mais completa (mínimo de 100 caracteres).
+        </p>
+      </div>
+
+      <div class="campo">
+        <label for="responsavel">Seu nome (opcional)</label>
+        <input id="responsavel" name="responsavel" type="text" autocomplete="name" />
+      </div>
+
+      <div class="campo aceite">
+        <label class="aceite-label">
+          <input id="aceite" name="aceite" type="checkbox" required />
+          <span>
+            Declaro que tenho autorização para divulgar estes dados e concordo
+            com os <a href="/termos/">Termos de uso</a> e a
+            <a href="/privacidade/">Política de privacidade</a>. *
+          </span>
+        </label>
+        <p class="erro" id="erro-aceite" hidden>
+          É preciso concordar com os termos para enviar.
+        </p>
+      </div>
+
+      <p class="aviso-lgpd">
+        Ao enviar, os dados preenchidos vão para o WhatsApp do Info Guia São
+        Paulo <strong>(11) 96148-5763</strong>, para validação do cadastro. O
+        site não armazena este formulário — a mensagem é montada no seu
+        navegador e você confirma o envio no WhatsApp.
+      </p>
+
+      <button type="submit" class="botao-enviar">Enviar cadastro pelo WhatsApp</button>
+      <p class="alternativa">
+        Prefere falar direto?
+        <a href={whatsappDireto} target="_blank" rel="noopener">
+          Chamar no WhatsApp (11) 96148-5763
+        </a>
+      </p>
+    </form>
   </article>
+
+  <style>
+    #form-cadastro { margin-top: 1rem; }
+    .campo { margin-bottom: 1.1rem; }
+    .campo-duplo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 640px) {
+      .campo-duplo { grid-template-columns: 1fr; gap: 0; }
+    }
+    #form-cadastro label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
+    #form-cadastro input[type='text'],
+    #form-cadastro input[type='tel'],
+    #form-cadastro select,
+    #form-cadastro textarea {
+      width: 100%; font: inherit; padding: 0.65rem 0.75rem;
+      border: 1px solid #b9c4cf; border-radius: 10px;
+      background: #fff; color: var(--texto);
+    }
+    #form-cadastro textarea { resize: vertical; }
+    #form-cadastro input:focus-visible,
+    #form-cadastro select:focus-visible,
+    #form-cadastro textarea:focus-visible {
+      outline: 3px solid var(--amarelo); outline-offset: 1px; border-color: var(--verde);
+    }
+    #form-cadastro [aria-invalid='true'] { border-color: #b3261e; }
+    .erro { color: #b3261e; font-size: 0.9rem; margin: 0.35rem 0 0; }
+    .contador { color: var(--cinza); font-size: 0.88rem; margin: 0.35rem 0 0; }
+    .aceite-label {
+      display: flex; gap: 0.6rem; align-items: flex-start;
+      font-weight: 400; cursor: pointer;
+    }
+    .aceite-label input { margin-top: 0.3rem; width: 1.1rem; height: 1.1rem; flex: none; }
+    .aviso-lgpd {
+      background: var(--fundo-suave); border: 1px solid #b9d2c8;
+      border-radius: 12px; padding: 1rem; font-size: 0.95rem;
+    }
+    .botao-enviar {
+      display: inline-block; background: var(--verde); color: #fff;
+      font: inherit; font-weight: 700; font-size: 1.05rem;
+      border: 0; border-radius: 10px; padding: 0.85rem 1.4rem;
+      cursor: pointer; width: 100%;
+    }
+    .botao-enviar:hover { background: var(--verde-escuro); }
+    .botao-enviar:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+    .alternativa { text-align: center; margin-top: 0.9rem; }
+  </style>
+
+  <script is:inline define:vars={{ whatsapp: WHATSAPP }}>
+    (function () {
+      var form = document.getElementById('form-cadastro');
+      if (!form) return;
+      function campo(id) { return document.getElementById(id); }
+      function valor(id) {
+        var el = campo(id);
+        return el ? el.value.trim() : '';
+      }
+      function ligarOutro(selectId, wrapId, inputId) {
+        var select = campo(selectId);
+        var wrap = campo(wrapId);
+        select.addEventListener('change', function () {
+          var outro = select.value.indexOf('__') === 0;
+          wrap.hidden = !outro;
+          if (outro) campo(inputId).focus();
+        });
+      }
+      ligarOutro('categoria', 'campo-categoria-outra', 'categoria-outra');
+      ligarOutro('bairro', 'campo-bairro-outro', 'bairro-outro');
+
+      var descricao = campo('descricao');
+      var contador = campo('contador-descricao');
+      descricao.addEventListener('input', function () {
+        var n = descricao.value.trim().length;
+        contador.textContent =
+          n + ' caracteres' +
+          (n >= 300
+            ? ' — tamanho ótimo para a página da empresa.'
+            : ' — o ideal é a partir de 300.');
+      });
+
+      function mostrarErro(id, mostrar) {
+        var erro = campo('erro-' + id);
+        var el = campo(id);
+        if (erro) erro.hidden = !mostrar;
+        if (el) {
+          if (mostrar) el.setAttribute('aria-invalid', 'true');
+          else el.removeAttribute('aria-invalid');
+        }
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var primeiroErro = null;
+        function validar(id, ok) {
+          mostrarErro(id, !ok);
+          if (!ok && !primeiroErro) primeiroErro = campo(id);
+          return ok;
+        }
+        var categoria = valor('categoria');
+        var bairro = valor('bairro');
+        var telefoneDigitos = valor('telefone').replace(/\D/g, '');
+
+        var ok = true;
+        ok = validar('nome', valor('nome').length >= 2) && ok;
+        ok = validar('categoria', categoria !== '') && ok;
+        if (categoria === '__outra') {
+          ok = validar('categoria-outra', valor('categoria-outra') !== '') && ok;
+        }
+        ok = validar('bairro', bairro !== '') && ok;
+        if (bairro === '__outro') {
+          ok = validar('bairro-outro', valor('bairro-outro') !== '') && ok;
+        }
+        ok = validar('endereco', valor('endereco') !== '') && ok;
+        ok = validar('telefone', telefoneDigitos.length >= 10 && telefoneDigitos.length <= 13) && ok;
+        ok = validar('horario', valor('horario') !== '') && ok;
+        ok = validar('descricao', valor('descricao').length >= 100) && ok;
+        ok = validar('aceite', campo('aceite').checked) && ok;
+
+        if (!ok) {
+          if (primeiroErro) primeiroErro.focus();
+          return;
+        }
+
+        var linhas = [
+          '*Cadastro de empresa — Info Guia São Paulo*',
+          '',
+          '*Empresa:* ' + valor('nome'),
+          '*Categoria:* ' + (categoria === '__outra' ? valor('categoria-outra') : categoria),
+          '*Bairro:* ' + (bairro === '__outro' ? valor('bairro-outro') : bairro),
+          '*Endereço/área de atendimento:* ' + valor('endereco'),
+          '*Telefone/WhatsApp:* ' + valor('telefone'),
+          '*Horário/atendimento:* ' + valor('horario'),
+        ];
+        if (valor('site')) linhas.push('*Site/Instagram:* ' + valor('site'));
+        linhas.push('', '*Descrição:*', valor('descricao'));
+        if (valor('responsavel')) linhas.push('', '*Enviado por:* ' + valor('responsavel'));
+        linhas.push(
+          '',
+          'Declaro que tenho autorização para divulgar estes dados e concordo com os termos de cadastro.',
+        );
+
+        // Evento de medição: só com consentimento aceito (mesma chave do
+        // banner do PR2) e sem nenhum dado pessoal/empresarial no evento.
+        try {
+          if (
+            window.localStorage.getItem('infoguia-consent-v1') === 'granted' &&
+            window.dataLayer
+          ) {
+            window.dataLayer.push({
+              event: 'cadastro_whatsapp_click',
+              page_path: window.location.pathname,
+            });
+          }
+        } catch (e) {}
+
+        var url =
+          'https://wa.me/' + whatsapp + '?text=' +
+          encodeURIComponent(linhas.join('\n'));
+        window.open(url, '_blank', 'noopener');
+      });
+    })();
+  </script>
 </BaseLayout>
