@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const categorias = await getCollection('categorias');
+  return categorias.map((categoria) => ({ params: { slug: categoria.id }, props: { categoria } }));
+}
+const { categoria } = Astro.props;
+const { Content } = await render(categoria);
+const empresas = (await getCollection('empresas')).filter(
+  (e) => e.data.categoria === categoria.id && e.data.status === 'publicada',
+);
+---
+<BaseLayout title={`${categoria.data.nome} em São Paulo`} description={categoria.data.descricao}>
+  <p class="migalhas"><a href="/">Início</a> › <a href="/categorias/">Categorias</a> › {categoria.data.nome}</p>
+  <h1>{categoria.data.nome} em São Paulo</h1>
+  <article class="pagina"><Content /></article>
+  {empresas.length === 0 ? (
+    <div class="vazio">
+      <p><strong>Empresas em cadastro.</strong> Estamos validando os primeiros cadastros desta categoria. Só publicamos empresa com dados completos e conferidos — nada de lista inventada.</p>
+      <p>Tem uma empresa nesta categoria? <a href="/cadastre-sua-empresa/">Cadastre sua empresa</a> para entrar nos primeiros lotes.</p>
+    </div>
+  ) : (
+    <div class="grade">
+      {empresas.map((e) => (
+        <div class="card">
+          <h3>{e.data.nome}</h3>
+          <p class="meta">{e.data.bairro} · {e.data.telefone}</p>
+          <p>{e.data.descricao}</p>
+        </div>
+      ))}
+    </div>
+  )}
+</BaseLayout>

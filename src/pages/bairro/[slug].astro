@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const bairros = await getCollection('bairros');
+  return bairros.map((bairro) => ({ params: { slug: bairro.id }, props: { bairro } }));
+}
+const { bairro } = Astro.props;
+const { Content } = await render(bairro);
+const categorias = (await getCollection('categorias')).sort((a, b) => a.data.ordem - b.data.ordem);
+const empresas = (await getCollection('empresas')).filter(
+  (e) => e.data.bairro === bairro.id && e.data.status === 'publicada',
+);
+---
+<BaseLayout title={`${bairro.data.nome} — guia do bairro`} description={bairro.data.descricao}>
+  <p class="migalhas"><a href="/">Início</a> › <a href="/bairros/">Bairros</a> › {bairro.data.nome}</p>
+  <p class="kicker">{bairro.data.zona}</p>
+  <h1>{bairro.data.nome}</h1>
+  <article class="pagina"><Content /></article>
+
+  <h2>Empresas em {bairro.data.nome}</h2>
+  {empresas.length === 0 ? (
+    <div class="vazio">
+      <p><strong>Cadastros em validação.</strong> As primeiras empresas do bairro entram em lotes, só com dados completos e conferidos.</p>
+      <p>Sua empresa fica em {bairro.data.nome}? <a href="/cadastre-sua-empresa/">Cadastre sua empresa</a>.</p>
+    </div>
+  ) : (
+    <div class="grade">
+      {empresas.map((e) => (
+        <div class="card">
+          <h3>{e.data.nome}</h3>
+          <p class="meta">{e.data.telefone}</p>
+          <p>{e.data.descricao}</p>
+        </div>
+      ))}
+    </div>
+  )}
+
+  <h2>Categorias do guia</h2>
+  <p>{categorias.map((c, i) => (<>{i > 0 && ' · '}<a href={`/categoria/${c.id}/`}>{c.data.nome}</a></>))}</p>
+</BaseLayout>

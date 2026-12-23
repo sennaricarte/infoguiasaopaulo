@@ -1,0 +1,148 @@
+---
+import { SITE, MENU } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+const {
+  title,
+  description = SITE.description,
+  image = '/images/capa-info-guia-sao-paulo.svg',
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="theme-color" content="#0b5d4e" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content={new URL(image, SITE.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${SITE.url}/#organizacao`,
+          name: SITE.name,
+          url: SITE.url,
+          logo: { '@type': 'ImageObject', url: `${SITE.url}/images/logo-info-guia-sao-paulo.svg` },
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${SITE.url}/#site`,
+          name: SITE.name,
+          url: SITE.url,
+          inLanguage: 'pt-BR',
+          publisher: { '@id': `${SITE.url}/#organizacao` },
+        },
+      ],
+    })} />
+    <slot name="head" />
+    <style is:global>
+      :root{--verde:#0b5d4e;--verde-escuro:#084a3e;--amarelo:#f5b921;--texto:#1a1a1a;--cinza:#5b6572;--linha:#e3e7ec;--fundo:#fff;--fundo-suave:#f4f8f6}
+      *{box-sizing:border-box}
+      body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55}
+      a{color:var(--verde);text-decoration:none}
+      a:hover{text-decoration:underline}
+      .wrap{max-width:1080px;margin:0 auto;padding:0 1rem}
+      header.topo{background:var(--verde);color:#fff}
+      header.topo .wrap{display:flex;align-items:center;gap:1.5rem;padding-top:.8rem;padding-bottom:.8rem;flex-wrap:wrap}
+      .logo{display:inline-flex;align-items:center}
+      .logo img{height:44px;width:auto;display:block}
+      .logo:hover{text-decoration:none}
+      nav.menu{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.95rem;margin-left:auto}
+      nav.menu a{color:#e6f2ed;font-weight:600}
+      .menu-btn{display:none;margin-left:auto;background:none;border:1px solid #2c7a68;border-radius:8px;color:#fff;font-size:1.25rem;line-height:1;padding:.45rem .65rem;cursor:pointer}
+      @media (max-width:820px){
+        header.topo .wrap{gap:.8rem}
+        .logo img{height:36px}
+        .menu-btn{display:block}
+        nav.menu{display:none;width:100%;flex-direction:column;gap:0;padding:.4rem 0 .6rem;margin-left:0}
+        nav.menu.aberto{display:flex}
+        nav.menu a{padding:.65rem .2rem;border-top:1px solid #146552;font-size:1.02rem}
+      }
+      main{padding:1.6rem 0 3rem}
+      h1{font-size:2rem;line-height:1.2;margin:.4rem 0 .8rem}
+      h2{font-size:1.35rem;margin:2rem 0 .8rem;border-bottom:3px solid var(--amarelo);padding-bottom:.3rem}
+      .lead{font-size:1.12rem;color:#2c3540;max-width:760px}
+      .kicker{text-transform:uppercase;font-size:.78rem;font-weight:800;letter-spacing:.06em;color:var(--verde)}
+      .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
+      .card{border:1px solid var(--linha);border-radius:12px;padding:1rem;background:#fff}
+      .card h3{margin:.2rem 0 .4rem;font-size:1.1rem;line-height:1.3}
+      .card p{color:var(--cinza);margin:.3rem 0;font-size:.94rem}
+      .meta{color:var(--cinza);font-size:.85rem}
+      .vazio{background:var(--fundo-suave);border:1px dashed #b9d2c8;border-radius:12px;padding:1.2rem;margin:1.2rem 0}
+      .vazio p{margin:.3rem 0}
+      .cta{display:inline-block;background:var(--verde);color:#fff;font-weight:700;border-radius:10px;padding:.7rem 1.2rem;margin-top:.6rem}
+      .cta:hover{background:var(--verde-escuro);text-decoration:none}
+      .migalhas{font-size:.88rem;color:var(--cinza);margin-bottom:.6rem}
+      article.pagina{max-width:780px}
+      article.pagina p{margin:0 0 1.05rem}
+      footer{background:var(--verde-escuro);color:#d9efe8;padding:2rem 0;margin-top:2rem}
+      footer a{color:#fff}
+      footer nav{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:1rem}
+      footer p{font-size:.88rem;color:#a9cfc2}
+    </style>
+  </head>
+  <body>
+    <header class="topo">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label="Info Guia São Paulo — página inicial"><img src="/images/logo-info-guia-sao-paulo.svg" alt="Info Guia São Paulo" width="340" height="56" /></a>
+        <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">☰</button>
+        <nav class="menu" id="menu-principal" aria-label="Principal">
+          {MENU.map((item) => <a href={item.href}>{item.nome}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <nav aria-label="Institucional">
+          <a href="/categorias/">Categorias</a>
+          <a href="/bairros/">Bairros</a>
+          <a href="/guias/">Guias</a>
+          <a href="/agenda/">Agenda</a>
+          <a href="/cadastre-sua-empresa/">Cadastre sua empresa</a>
+          <a href="/anuncie/">Anuncie</a>
+          <a href="/sobre/">Sobre</a>
+          <a href="/contato/">Contato</a>
+          <a href="/privacidade/">Privacidade</a>
+          <a href="/termos/">Termos</a>
+        </nav>
+        <p>© {new Date().getFullYear()} Info Guia São Paulo. Guia local de empresas, bairros e agenda da cidade de São Paulo.</p>
+      </div>
+    </footer>
+    <script>
+      const btn = document.getElementById('menu-btn');
+      const nav = document.getElementById('menu-principal');
+      btn?.addEventListener('click', () => {
+        const aberto = nav.classList.toggle('aberto');
+        btn.setAttribute('aria-expanded', String(aberto));
+        btn.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+        btn.textContent = aberto ? '✕' : '☰';
+      });
+    </script>
+  </body>
+</html>

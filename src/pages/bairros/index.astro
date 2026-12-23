@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const bairros = (await getCollection('bairros')).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+<BaseLayout title="Bairros de São Paulo" description="Guias dos bairros e regiões de São Paulo no Info Guia: Centro, Pinheiros, Moema, Vila Mariana, Lapa, Santana, Tatuapé, Itaquera, Santo Amaro e Campo Limpo.">
+  <p class="migalhas"><a href="/">Início</a> › Bairros</p>
+  <h1>Bairros e regiões</h1>
+  <p class="lead">O guia nasce cobrindo as principais regiões da cidade. Cada bairro ganha página própria com empresas, serviços e guias locais.</p>
+  <div class="grade">
+    {bairros.map((b) => (
+      <div class="card">
+        <h3><a href={`/bairro/${b.id}/`}>{b.data.nome}</a></h3>
+        <p class="meta">{b.data.zona}</p>
+        <p>{b.data.descricao}</p>
+      </div>
+    ))}
+  </div>
+</BaseLayout>

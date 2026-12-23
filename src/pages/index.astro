@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+
+const categorias = (await getCollection('categorias')).sort((a, b) => a.data.ordem - b.data.ordem);
+const bairros = (await getCollection('bairros')).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <p class="kicker">Guia local da cidade</p>
+  <h1>Empresas, bairros e agenda de São Paulo em um só lugar</h1>
+  <p class="lead">
+    O Info Guia São Paulo está nascendo: um diretório de empresas e profissionais organizado por
+    categoria e bairro, com guias da cidade e informações de utilidade pública. Os primeiros
+    cadastros de empresas estão em validação e entram no ar em lotes.
+  </p>
+  <p><a class="cta" href="/cadastre-sua-empresa/">Cadastre sua empresa</a></p>
+
+  <h2>Categorias</h2>
+  <div class="grade">
+    {categorias.map((c) => (
+      <div class="card">
+        <h3><a href={`/categoria/${c.id}/`}>{c.data.nome}</a></h3>
+        <p>{c.data.descricao}</p>
+      </div>
+    ))}
+  </div>
+
+  <h2>Bairros e regiões</h2>
+  <div class="grade">
+    {bairros.map((b) => (
+      <div class="card">
+        <h3><a href={`/bairro/${b.id}/`}>{b.data.nome}</a></h3>
+        <p class="meta">{b.data.zona}</p>
+        <p>{b.data.descricao}</p>
+      </div>
+    ))}
+  </div>
+
+  <h2>Em breve</h2>
+  <div class="vazio">
+    <p><strong>Guias da cidade, agenda de eventos e feiras livres</strong> entram nas próximas etapas do lançamento, sempre com fonte indicada e data de atualização.</p>
+    <p><a href="/guias/">Guias</a> · <a href="/agenda/">Agenda</a> · <a href="/feiras-livres/">Feiras livres</a> · <a href="/feriados-e-servicos/">Feriados e serviços</a></p>
+  </div>
+</BaseLayout>

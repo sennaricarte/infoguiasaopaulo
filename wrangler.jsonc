@@ -1,0 +1,14 @@
+{
+  // Info Guia São Paulo — Cloudflare Workers (static assets)
+  // Deploy: npm run build && npx wrangler deploy
+  // Ou conecte o repositório em Workers & Pages > Create > Import a repository
+  // (build command: npm run build | deploy command: npx wrangler deploy)
+  "name": "infoguiasaopaulo",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "observability": { "enabled": true }
+}
