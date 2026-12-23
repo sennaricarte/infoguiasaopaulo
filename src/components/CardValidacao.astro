@@ -1,0 +1,46 @@
+---
+import { telHref, waHref } from '../lib/empresas';
+
+// Card de cadastro em validação: empresa ainda sem dados completos
+// conferidos. Não tem página própria, não entra no sitemap e não gera
+// schema de empresa — aparece só na listagem da categoria/bairro.
+interface Props {
+  nome: string;
+  bairroNome: string;
+  categoriaNome?: string;
+  telefone?: string;
+  whatsapp?: string;
+  site?: string;
+  falta?: string;
+}
+const { nome, bairroNome, categoriaNome, telefone, whatsapp, site, falta } = Astro.props;
+const tel = telefone ? telHref(telefone) : null;
+const wa = waHref(whatsapp);
+---
+<div class="card card-validacao">
+  <h3>{nome}</h3>
+  <p class="meta">
+    {categoriaNome && <>{categoriaNome} · </>}{bairroNome} ·
+    <span class="selo">Cadastro em validação</span>
+  </p>
+  <p>
+    Dados ainda em conferência{falta ? <> — aguardando confirmação: {falta.toLowerCase()}</> : ''}.
+    A página completa entra quando o cadastro estiver completo e validado.
+  </p>
+  <p class="acoes">
+    {telefone && (tel ? <a href={tel}>{telefone}</a> : <span>{telefone}</span>)}
+    {wa && <> · <a href={wa} target="_blank" rel="noopener">WhatsApp</a></>}
+    {site && <> · <a href={site} target="_blank" rel="noopener">Site oficial</a></>}
+  </p>
+</div>
+<style>
+  .card-validacao { border-style: dashed; background: var(--fundo-suave); }
+  .selo {
+    display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--verde-escuro);
+    border: 1px solid #b9d2c8; border-radius: 999px; padding: .05rem .5rem;
+    background: #fff; vertical-align: middle;
+  }
+  .acoes { font-size: .92rem; }
+  .acoes a { font-weight: 600; }
+</style>

@@ -1,6 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CardEmpresa from '../../components/CardEmpresa.astro';
+import CardValidacao from '../../components/CardValidacao.astro';
+import cardsValidacao from '../../data/cards-validacao.json';
+import { COMBINACOES_ANCORA, ordenarEmpresas, ordenarPorNome } from '../../lib/empresas';
 
 export async function getStaticPaths() {
   const bairros = await getCollection('bairros');
@@ -9,9 +13,16 @@ export async function getStaticPaths() {
 const { bairro } = Astro.props;
 const { Content } = await render(bairro);
 const categorias = (await getCollection('categorias')).sort((a, b) => a.data.ordem - b.data.ordem);
-const empresas = (await getCollection('empresas')).filter(
-  (e) => e.data.bairro === bairro.id && e.data.status === 'publicada',
+const nomeCategoria = (slug: string) => categorias.find((c) => c.id === slug)?.data.nome ?? slug;
+
+const empresas = ordenarEmpresas(
+  (await getCollection('empresas')).filter(
+    (e) => e.data.bairro === bairro.id && e.data.status === 'publicada',
+  ),
 );
+const emValidacao = ordenarPorNome(cardsValidacao.filter((c) => c.bairro === bairro.id));
+const combinacoes = COMBINACOES_ANCORA.filter((c) => c.bairro === bairro.id);
+const total = empresas.length + emValidacao.length;
 ---
 <BaseLayout title={`${bairro.data.nome} — guia do bairro`} description={bairro.data.descricao}>
   <p class="migalhas"><a href="/">Início</a> › <a href="/bairros/">Bairros</a> › {bairro.data.nome}</p>
@@ -20,21 +31,60 @@ const empresas = (await getCollection('empresas')).filter(
   <article class="pagina"><Content /></article>
 
   <h2>Empresas em {bairro.data.nome}</h2>
-  {empresas.length === 0 ? (
+  {total === 0 ? (
     <div class="vazio">
       <p><strong>Cadastros em validação.</strong> As primeiras empresas do bairro entram em lotes, só com dados completos e conferidos.</p>
       <p>Sua empresa fica em {bairro.data.nome}? <a href="/cadastre-sua-empresa/">Cadastre sua empresa</a>.</p>
     </div>
   ) : (
-    <div class="grade">
-      {empresas.map((e) => (
-        <div class="card">
-          <h3>{e.data.nome}</h3>
-          <p class="meta">{e.data.telefone}</p>
-          <p>{e.data.descricao}</p>
-        </div>
-      ))}
-    </div>
+    <>
+      <p class="meta">
+        {empresas.length} {empresas.length === 1 ? 'cadastro completo' : 'cadastros completos'}
+        {emValidacao.length > 0 && <> · {emValidacao.length} em validação</>}.
+        Em serviços por área de atendimento, o cadastro indica a cobertura declarada pela empresa.
+      </p>
+      <div class="grade">
+        {empresas.map((e) => (
+          <CardEmpresa
+            slug={e.id}
+            nome={e.data.nome}
+            bairroNome={bairro.data.nome}
+            categoriaNome={nomeCategoria(e.data.categoria)}
+            notaLocalizacao={e.data.notaLocalizacao}
+            descricao={e.data.descricao}
+            telefone={e.data.telefone}
+            whatsapp={e.data.whatsapp}
+            destaque={e.data.destaque}
+          />
+        ))}
+        {emValidacao.map((c) => (
+          <CardValidacao
+            nome={c.nome}
+            bairroNome={bairro.data.nome}
+            categoriaNome={nomeCategoria(c.categoria)}
+            telefone={c.telefone}
+            whatsapp={c.whatsapp}
+            site={c.site}
+            falta={c.falta}
+          />
+        ))}
+      </div>
+    </>
+  )}
+
+  {combinacoes.length > 0 && (
+    <>
+      <h2>Serviços e empresas em {bairro.data.nome}</h2>
+      <ul>
+        {combinacoes.map((c) => (
+          <li>
+            <a href={`/categoria/${c.categoria}/${c.bairro}/`}>
+              {nomeCategoria(c.categoria)} em {bairro.data.nome}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
   )}
 
   <h2>Categorias do guia</h2>
