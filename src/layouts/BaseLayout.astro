@@ -1,5 +1,7 @@
 ---
 import { SITE, MENU } from '../lib/site';
+import Consent from '../components/Consent.astro';
+import { measurementEnabled } from '../lib/measurement';
 
 interface Props {
   title: string;
@@ -100,7 +102,10 @@ const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
       article.pagina p{margin:0 0 1.05rem}
       footer{background:var(--verde-escuro);color:#d9efe8;padding:2rem 0;margin-top:2rem}
       footer a{color:#fff}
-      footer nav{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:1rem}
+      footer nav{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+      footer .consent-open{background:none;border:0;padding:0;font:inherit;color:#fff;cursor:pointer}
+      footer .consent-open:hover{text-decoration:underline}
+      footer .consent-open:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
       footer p{font-size:.88rem;color:#a9cfc2}
     </style>
   </head>
@@ -130,10 +135,16 @@ const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
           <a href="/contato/">Contato</a>
           <a href="/privacidade/">Privacidade</a>
           <a href="/termos/">Termos</a>
+          {measurementEnabled && (
+            <button type="button" class="consent-open" data-consent-open>
+              Privacidade e cookies
+            </button>
+          )}
         </nav>
         <p>© {new Date().getFullYear()} Info Guia São Paulo. Guia local de empresas, bairros e agenda da cidade de São Paulo.</p>
       </div>
     </footer>
+    <Consent />
     <script>
       const btn = document.getElementById('menu-btn');
       const nav = document.getElementById('menu-principal');

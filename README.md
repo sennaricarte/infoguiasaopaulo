@@ -45,13 +45,32 @@ Worker: `infoguiasaopaulo`, assets em `./dist`, 404 própria
 - Sem avaliação inventada e sem `aggregateRating` de enfeite.
 - Sitemap só com páginas indexáveis completas.
 
-## Medição (PR2)
+## Medição e consentimento (PR2)
 
-Medição ainda **não ativada**. O ponto de extensão é a variável
-`PUBLIC_GTM_ID` (ver `.env.example`): no PR2 entram banner de consentimento
-LGPD e carregamento do GTM somente após o consentimento, com eventos de
-clique (WhatsApp/telefone/site/cadastro). Sem a variável, nenhum script de
-medição é carregado.
+Código de medição no repo, **inativo em produção**: sem `PUBLIC_GTM_ID`
+válido, nenhum banner aparece, nenhum script do GTM é carregado e nenhum
+cookie de medição é criado (`src/lib/measurement.ts`,
+`src/components/Consent.astro`).
+
+Com a variável definida, o comportamento é: banner LGPD com
+aceitar/recusar de peso equivalente, Consent Mode v2 com defaults negados
+antes de qualquer tag, GTM carregado somente após o aceite, eventos
+dataLayer de clique só com consentimento (`whatsapp_click`,
+`phone_click`, `outbound_click`, `cadastro_click`, sem dado pessoal) e
+botão “Privacidade e cookies” no rodapé para rever/revogar a escolha
+(persistida em `localStorage`, chave `infoguia-consent-v1`).
+
+Ativação — três camadas, todas necessárias:
+
+1. **Código** no repo (este PR2);
+2. **Container GTM** criado e publicado, com a tag do GA4 e acionadores
+   para os quatro eventos acima;
+3. **`PUBLIC_GTM_ID`** definido como variável de build no Cloudflare
+   Workers (Settings > Build > Variables), seguido de novo deploy
+   (ver `.env.example`).
+
+Sem a camada 3, a medição fica inativa — não quebrada. Conta/container
+GTM e GA4 ainda a definir.
 
 ## Estado do MVP e pendências
 
