@@ -100,6 +100,17 @@ const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
       .migalhas{font-size:.88rem;color:var(--cinza);margin-bottom:.6rem}
       article.pagina{max-width:780px}
       article.pagina p{margin:0 0 1.05rem}
+      .tabela-wrap{overflow-x:auto;margin:1.2rem 0;border:1px solid var(--linha);border-radius:12px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+      .tabela-wrap:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+      article.pagina table{width:100%;border-collapse:collapse;font-size:.94rem;line-height:1.45}
+      article.pagina thead th{background:var(--verde-escuro);color:#fff;text-align:left;font-weight:700;padding:.7rem .85rem;white-space:nowrap}
+      article.pagina tbody th,article.pagina tbody td{padding:.65rem .85rem;text-align:left;vertical-align:top;border-top:1px solid var(--linha)}
+      article.pagina tbody tr:nth-child(even){background:var(--fundo-suave)}
+      article.pagina tbody td:first-child{font-weight:700;color:var(--verde-escuro);white-space:nowrap}
+      @media (max-width:640px){
+        article.pagina table{font-size:.9rem;min-width:560px}
+        article.pagina thead th,article.pagina tbody th,article.pagina tbody td{padding:.55rem .7rem}
+      }
       footer{background:var(--verde-escuro);color:#d9efe8;padding:2rem 0;margin-top:2rem}
       footer a{color:#fff}
       footer nav{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
