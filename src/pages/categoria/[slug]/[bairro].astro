@@ -25,7 +25,7 @@ export async function getStaticPaths() {
         (e) =>
           (e.data.categoria === ancora.categoria && e.data.bairro === ancora.bairro) ||
           // Empresa de categoria principal outra, mas que também atende
-          // esta categoria nesta âncora (ex.: KZM em dedetizadoras/Santana).
+          // esta categoria nesta âncora.
           (e.data.categoriasSecundarias ?? []).includes(ancora.categoria),
       ),
     );
@@ -34,7 +34,10 @@ export async function getStaticPaths() {
     );
 
     // Regra anti-página-fina: combinação só existe com 5+ empresas reais.
-    if (publicadas.length + emValidacao.length < 5) return [];
+    // Exceção temporária: âncora aguardando reposição após remoção de
+    // cadastro segue no ar com 4 até o próximo lote de semeadura.
+    const minimo = ancora.aguardandoReposicao ? 4 : 5;
+    if (publicadas.length + emValidacao.length < minimo) return [];
 
     return [
       {

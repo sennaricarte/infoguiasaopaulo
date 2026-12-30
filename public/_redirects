@@ -4,3 +4,7 @@
 # é o guia que trata da instituição no contexto histórico do bairro.
 /vila-buarque-sao-paulo/aprendizagem/externato-nuno-de-andrade-sc-ltda.html /guias/escolas-e-instituicoes-de-ensino-em-higienopolis/ 301
 /vila-buarque-sao-paulo/aprendizagem/externato-nuno-de-andrade-sc-ltda /guias/escolas-e-instituicoes-de-ensino-em-higienopolis/ 301
+# Cadastro removido a pedido após contato com a empresa (30/12/2026).
+# O _redirects dos Workers não emite 410; a URL aponta para a categoria.
+/empresa/kzm-servicos/ /categoria/desentupidoras-e-encanadores/ 301
+/empresa/kzm-servicos /categoria/desentupidoras-e-encanadores/ 301
