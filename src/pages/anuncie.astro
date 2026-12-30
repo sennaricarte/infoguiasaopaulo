@@ -1,17 +1,45 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaDestaque from '../components/CtaDestaque.astro';
+import { WHATSAPP_GUIA_EXIBICAO, linkDestaqueGeral } from '../lib/empresas';
 ---
-<BaseLayout title="Anuncie no Info Guia São Paulo" description="Destaque sua empresa no Info Guia São Paulo: posição de destaque por categoria e bairro e conteúdo de parceiro identificado.">
+<BaseLayout title="Anuncie no Info Guia São Paulo" description="Destaque sua empresa no Info Guia São Paulo: posição em evidência por categoria e bairro, com selo Patrocinado e contato pelo WhatsApp.">
   <article class="pagina">
     <p class="migalhas"><a href="/">Início</a> › Anuncie</p>
     <h1>Anuncie</h1>
     <p class="lead">Sua empresa em destaque para quem procura serviço local em São Paulo.</p>
-    <h2>Formatos</h2>
-    <p><strong>Destaque por categoria e bairro:</strong> posição privilegiada nas páginas da sua categoria e da sua região, sempre identificada como destaque.</p>
-    <p><strong>Conteúdo de parceiro:</strong> presença em guias editoriais da cidade, identificada como conteúdo patrocinado.</p>
-    <p>Não prometemos posição no Google, tráfego nem avaliação: o que vendemos é visibilidade dentro do guia, para um público que já está procurando o seu serviço.</p>
-    <div class="vazio">
-      <p><strong>Condições comerciais em definição.</strong> Preços serão publicados nesta página. Para falar sobre destaque e parcerias, chame no <a href="https://wa.me/5511961485763?text=Ol%C3%A1!%20Quero%20saber%20sobre%20destaque%20no%20Info%20Guia%20S%C3%A3o%20Paulo." target="_blank" rel="noopener">WhatsApp oficial (11) 96148-5763</a>.</p>
-    </div>
+
+    <h2>Destaque por categoria e bairro</h2>
+    <p>
+      O destaque coloca a sua empresa em posição de evidência no topo da página da
+      categoria e da combinação da categoria com o bairro, acima dos cadastros
+      gratuitos. O cadastro ganha foto, descrição ampliada, lista de serviços e
+      botões de WhatsApp e telefone em evidência na página da empresa.
+    </p>
+    <p>
+      Todo destaque é identificado com o selo <strong>Patrocinado</strong>, e o link
+      para o site da empresa é marcado como patrocinado. O cadastro gratuito
+      validado continua gratuito e sem selo.
+    </p>
+    <p>
+      Não prometemos posição no Google, tráfego nem clientes: o que vendemos é
+      visibilidade dentro do guia, para um público que já está procurando o seu
+      serviço, e um cadastro completo e conferido.
+    </p>
+
+    <CtaDestaque
+      titulo="Quer dar destaque à sua empresa?"
+      texto={`Fale com o Info Guia no WhatsApp oficial ${WHATSAPP_GUIA_EXIBICAO} e conte qual é a sua empresa, a categoria e o bairro. Respondemos com disponibilidade e condições.`}
+      linkWhatsapp={linkDestaqueGeral()}
+      linkSecundario="/cadastre-sua-empresa/"
+      textoSecundario="Cadastrar minha empresa grátis"
+    />
+
+    <h2>Conteúdo de parceiro</h2>
+    <p>
+      Presença em guias editoriais da cidade, sempre identificada como conteúdo
+      patrocinado. Para falar sobre conteúdo de parceiro e outras parcerias, chame
+      no WhatsApp oficial {WHATSAPP_GUIA_EXIBICAO}.
+    </p>
   </article>
 </BaseLayout>

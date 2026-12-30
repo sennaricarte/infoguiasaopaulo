@@ -1,0 +1,62 @@
+---
+interface Props {
+  titulo: string;
+  texto: string;
+  /** Link wa.me do WhatsApp oficial com mensagem pré-preenchida. */
+  linkWhatsapp: string;
+  /** Botão secundário opcional (ex.: completar cadastro). */
+  linkSecundario?: string;
+  textoSecundario?: string;
+}
+const { titulo, texto, linkWhatsapp, linkSecundario, textoSecundario } = Astro.props;
+---
+<section class="cta-destaque" aria-label="Destaque para empresas">
+  <h2>{titulo}</h2>
+  <p>{texto}</p>
+  <p class="cta-destaque-acoes">
+    <a
+      class="cta"
+      href={linkWhatsapp}
+      target="_blank"
+      rel="noopener"
+      data-destaque-cta
+    >Quero dar destaque</a>
+    {linkSecundario && textoSecundario && (
+      <a class="cta-secundario" href={linkSecundario}>{textoSecundario}</a>
+    )}
+  </p>
+  <p class="meta">
+    Sem preço publicado: condições e disponibilidade pelo WhatsApp. O destaque é
+    identificado como patrocinado, sem promessa de posição no Google, tráfego ou clientes.
+  </p>
+</section>
+<style>
+  .cta-destaque {
+    border: 1px solid #b9d2c8;
+    border-top: 4px solid var(--amarelo);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    background: var(--fundo-suave);
+    margin: 1.6rem 0;
+  }
+  .cta-destaque h2 { margin-top: 0; }
+  .cta-destaque p { margin: 0 0 .6rem; }
+  .cta-destaque p:last-child { margin-bottom: 0; }
+  .cta-destaque-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    align-items: center;
+  }
+  .cta-destaque-acoes .cta { margin-top: 0; }
+  .cta-secundario {
+    display: inline-block;
+    font-weight: 700;
+    border: 2px solid var(--verde);
+    border-radius: 10px;
+    padding: .55rem 1.1rem;
+    color: var(--verde-escuro);
+    background: #fff;
+  }
+  .cta-secundario:hover { background: var(--fundo-suave); text-decoration: none; }
+</style>

@@ -3,8 +3,9 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CardEmpresa from '../../components/CardEmpresa.astro';
 import CardValidacao from '../../components/CardValidacao.astro';
+import CtaDestaque from '../../components/CtaDestaque.astro';
 import cardsValidacao from '../../data/cards-validacao.json';
-import { COMBINACOES_ANCORA, ordenarEmpresas, ordenarPorNome } from '../../lib/empresas';
+import { COMBINACOES_ANCORA, linkDestaqueCategoria, ordenarEmpresas, ordenarPorNome } from '../../lib/empresas';
 
 export async function getStaticPaths() {
   const categorias = await getCollection('categorias');
@@ -88,4 +89,10 @@ const total = empresas.length + emValidacao.length;
       </p>
     </>
   )}
+
+  <CtaDestaque
+    titulo="Quer aparecer em destaque nesta categoria?"
+    texto={`Empresas de ${categoria.data.nome} podem ocupar posição em evidência nesta página e na combinação com o bairro, com foto, serviços e botões de contato.`}
+    linkWhatsapp={linkDestaqueCategoria(categoria.data.nome)}
+  />
 </BaseLayout>

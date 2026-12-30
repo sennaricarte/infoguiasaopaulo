@@ -19,8 +19,10 @@ import { GTM_ID, measurementEnabled } from '../lib/measurement';
  *   param de disparar;
  * - eventos dataLayer só com consentimento aceito, via delegação de
  *   clique e sem dado pessoal: whatsapp_click, phone_click,
- *   outbound_click (site externo, ex.: site da empresa) e
- *   cadastro_click (CTA para /cadastre-sua-empresa/);
+ *   outbound_click (site externo, ex.: site da empresa),
+ *   cadastro_click (CTA para /cadastre-sua-empresa/) e
+ *   destaque_click (botões de destaque para empresas, marcados com
+ *   data-destaque-cta);
  * - o botão "Privacidade e cookies" do rodapé (data-consent-open)
  *   reabre o banner para rever ou revogar a escolha.
  */
@@ -212,6 +214,14 @@ import { GTM_ID, measurementEnabled } from '../lib/measurement';
 
               var host = url.hostname.replace(/^www\./, '');
               var ownHost = window.location.hostname.replace(/^www\./, '');
+
+              if (link.hasAttribute('data-destaque-cta')) {
+                window.dataLayer.push({
+                  event: 'destaque_click',
+                  page_path: pagePath,
+                });
+                return;
+              }
 
               if (host === 'wa.me' || host === 'api.whatsapp.com') {
                 window.dataLayer.push({
