@@ -14,6 +14,29 @@ export function linkCorrecao(nomeEmpresa: string): string {
   return `https://wa.me/${WHATSAPP_GUIA}?text=${encodeURIComponent(texto)}`;
 }
 
+/** Link de destaque (CTA sem preço) identificando a empresa. */
+export function linkDestaqueEmpresa(nomeEmpresa: string): string {
+  const texto =
+    `Olá! Sou da ${nomeEmpresa} e quero saber como dar mais destaque ` +
+    'ao nosso anúncio no Info Guia São Paulo.';
+  return `https://wa.me/${WHATSAPP_GUIA}?text=${encodeURIComponent(texto)}`;
+}
+
+/** Link de destaque identificando a categoria e, quando houver, o bairro. */
+export function linkDestaqueCategoria(categoria: string, bairro?: string): string {
+  const onde = bairro ? `${categoria} em ${bairro}` : categoria;
+  const texto =
+    `Olá! Quero saber como dar destaque à minha empresa em ${onde} ` +
+    'no Info Guia São Paulo.';
+  return `https://wa.me/${WHATSAPP_GUIA}?text=${encodeURIComponent(texto)}`;
+}
+
+/** Link de destaque genérico, para a página /anuncie/. */
+export function linkDestaqueGeral(): string {
+  const texto = 'Olá! Quero saber como dar destaque à minha empresa no Info Guia São Paulo.';
+  return `https://wa.me/${WHATSAPP_GUIA}?text=${encodeURIComponent(texto)}`;
+}
+
 function digitos(valor: string): string {
   return valor.replace(/\D/g, '');
 }

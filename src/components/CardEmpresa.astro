@@ -22,17 +22,23 @@ const resumo = descricao.length > 190 ? `${descricao.slice(0, 187).trimEnd()}…
   <h3><a href={`/empresa/${slug}/`}>{nome}</a></h3>
   <p class="meta">
     {categoriaNome && <>{categoriaNome} · </>}{bairroNome}
-    {destaque && <> · <strong>Destaque patrocinado</strong></>}
+    {destaque && <> · <span class="selo-patrocinado">Patrocinado</span></>}
   </p>
   {notaLocalizacao && <p class="meta">{notaLocalizacao}</p>}
   <p>{resumo}</p>
   <p class="acoes">
     {tel ? <a href={tel}>{telefone}</a> : <span>{telefone}</span>}
-    {wa && <> · <a href={wa} target="_blank" rel="noopener">WhatsApp</a></>}
+    {wa && <> · <a href={wa} target="_blank" rel={destaque ? 'sponsored noopener' : 'noopener'}>WhatsApp</a></>}
     {' · '}<a href={`/empresa/${slug}/`}>Ver cadastro</a>
   </p>
 </div>
 <style>
   .acoes { font-size: .92rem; }
   .acoes a { font-weight: 600; }
+  .selo-patrocinado {
+    display: inline-block; font-size: .72rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: .05em;
+    background: var(--amarelo); color: var(--verde-escuro);
+    border-radius: 6px; padding: .1rem .45rem; vertical-align: middle;
+  }
 </style>

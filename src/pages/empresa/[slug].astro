@@ -1,10 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaDestaque from '../../components/CtaDestaque.astro';
 import { SITE } from '../../lib/site';
 import {
   WHATSAPP_GUIA_EXIBICAO,
   linkCorrecao,
+  linkDestaqueEmpresa,
   telHref,
   tipoSchema,
   waHref,
@@ -33,6 +35,9 @@ const combinacao = combinacaoAncora(d.categoria, d.bairro);
 const tel = telHref(d.telefone);
 const wa = waHref(d.whatsapp);
 const correcao = linkCorrecao(d.nome);
+const destaqueLink = linkDestaqueEmpresa(d.nome);
+// Destaque pago ativo: links externos da empresa identificados como patrocinados.
+const relExterno = d.destaque ? 'sponsored noopener' : 'noopener';
 
 const formatarData = (data: Date) =>
   data.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -81,7 +86,7 @@ const metaDescricao = d.descricao.length > 155 ? `${d.descricao.slice(0, 152).tr
         <> · também em <a href={`/categoria/${c.id}/`}>{c.data.nome}</a></>
       ))}
       {bairro && <> · <a href={`/bairro/${bairro.id}/`}>{bairro.data.nome}</a>, São Paulo</>}
-      {d.destaque && <> · <strong>Destaque patrocinado</strong></>}
+      {d.destaque && <> · <span class="selo-patrocinado">Patrocinado</span></>}
     </p>
 
     <p class="lead">{d.descricao}</p>
@@ -95,20 +100,20 @@ const metaDescricao = d.descricao.length > 155 ? `${d.descricao.slice(0, 152).tr
         <strong>Telefone:</strong>{' '}
         {tel ? <a href={tel}>{d.telefone}</a> : d.telefone}
         {wa && d.whatsapp && (
-          <> · <strong>WhatsApp:</strong> <a href={wa} target="_blank" rel="noopener">{d.whatsapp}</a></>
+          <> · <strong>WhatsApp:</strong> <a href={wa} target="_blank" rel={relExterno}>{d.whatsapp}</a></>
         )}
       </li>
       <li><strong>Horário / atendimento:</strong> {d.horario}</li>
       {d.site && (
         <li>
           <strong>Site oficial:</strong>{' '}
-          <a href={d.site} target="_blank" rel="noopener">{d.site.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>
+          <a href={d.site} target="_blank" rel={relExterno}>{d.site.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>
         </li>
       )}
       {d.instagram && (
         <li>
           <strong>Instagram:</strong>{' '}
-          <a href={d.instagram} target="_blank" rel="noopener">
+          <a href={d.instagram} target="_blank" rel={relExterno}>
             @{d.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/$/, '')}
           </a>
         </li>
@@ -133,6 +138,14 @@ const metaDescricao = d.descricao.length > 155 ? `${d.descricao.slice(0, 152).tr
       </p>
     </div>
 
+    <CtaDestaque
+      titulo="Sua empresa é esta?"
+      texto="Complete o cadastro sem custo ou dê mais destaque ao anúncio: posição em evidência na categoria e na combinação com o bairro, foto, serviços e botões de contato em evidência."
+      linkWhatsapp={destaqueLink}
+      linkSecundario="/cadastre-sua-empresa/"
+      textoSecundario="Completar meu cadastro"
+    />
+
     <h2>Continue explorando</h2>
     <ul>
       {combinacao && categoria && bairro && (
@@ -156,5 +169,11 @@ const metaDescricao = d.descricao.length > 155 ? `${d.descricao.slice(0, 152).tr
     }
     .correcao p { margin: 0 0 .5rem; }
     .correcao p:last-child { margin-bottom: 0; }
+    .selo-patrocinado {
+      display: inline-block; font-size: .72rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .05em;
+      background: var(--amarelo); color: var(--verde-escuro);
+      border-radius: 6px; padding: .1rem .45rem; vertical-align: middle;
+    }
   </style>
 </BaseLayout>

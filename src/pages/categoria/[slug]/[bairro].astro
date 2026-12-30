@@ -3,8 +3,9 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CardEmpresa from '../../../components/CardEmpresa.astro';
 import CardValidacao from '../../../components/CardValidacao.astro';
+import CtaDestaque from '../../../components/CtaDestaque.astro';
 import cardsValidacao from '../../../data/cards-validacao.json';
-import { COMBINACOES_ANCORA, ordenarEmpresas, ordenarPorNome } from '../../../lib/empresas';
+import { COMBINACOES_ANCORA, linkDestaqueCategoria, ordenarEmpresas, ordenarPorNome } from '../../../lib/empresas';
 
 // Combinações categoria×bairro: só as âncoras do lote 1 com pelo menos
 // 5 empresas reais listadas (publicadas + em validação). A lista de
@@ -98,4 +99,10 @@ const descricao = `${categoria.data.nome} em ${bairro.data.nome}, São Paulo: ${
     Viu um dado incorreto? Fale com o Info Guia no
     <a href="https://wa.me/5511961485763?text=Ol%C3%A1!%20Quero%20corrigir%20um%20cadastro%20no%20Info%20Guia%20S%C3%A3o%20Paulo." target="_blank" rel="noopener">WhatsApp (11) 96148-5763</a>.
   </p>
+
+  <CtaDestaque
+    titulo="Quer aparecer em destaque nesta categoria?"
+    texto={`Empresas de ${categoria.data.nome} em ${bairro.data.nome} podem ocupar posição em evidência nesta página, com foto, serviços e botões de contato.`}
+    linkWhatsapp={linkDestaqueCategoria(categoria.data.nome, bairro.data.nome)}
+  />
 </BaseLayout>
