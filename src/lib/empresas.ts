@@ -100,18 +100,23 @@ export function tipoSchema(categoria: string, slug: string): string {
 export interface CombinacaoAncora {
   categoria: string;
   bairro: string;
+  /** Combinação temporariamente abaixo do mínimo de 5 após remoção de
+   * cadastro, aguardando reposição no próximo lote de semeadura. */
+  aguardandoReposicao?: boolean;
   /** Texto local próprio da combinação — honesto sobre sede vs área de atendimento. */
   texto: string;
 }
 
 // Combinações categoria×bairro do lote 1 (regra anti-página-fina do
 // PLANO-MVP.md, seção 2): só as 11 âncoras levantadas, cada uma com pelo
-// menos 5 empresas reais listadas (publicadas + em validação). Nada de
+// menos 5 empresas reais listadas (publicadas + em validação), salvo as
+// marcadas aguardandoReposicao após remoção de cadastro. Nada de
 // multiplicação cartesiana além destas.
 export const COMBINACOES_ANCORA: CombinacaoAncora[] = [
   {
     categoria: 'desentupidoras-e-encanadores',
     bairro: 'centro',
+    aguardandoReposicao: true,
     texto:
       'No Centro — Sé, República e arredores — desentupidora costuma trabalhar por área de atendimento, não com loja no bairro: prédios antigos, comércios e condomínios chamam pelo telefone ou WhatsApp e a equipe se desloca. As empresas abaixo declaram atendimento à região central nos canais oficiais; quando o endereço publicado é administrativo ou fica em outro bairro, o cadastro deixa isso claro. Confirme disponibilidade, forma de cobrança e garantia antes de autorizar o serviço.',
   },
@@ -124,6 +129,7 @@ export const COMBINACOES_ANCORA: CombinacaoAncora[] = [
   {
     categoria: 'dedetizadoras',
     bairro: 'santana',
+    aguardandoReposicao: true,
     texto:
       'Em Santana e na Zona Norte, dedetizadora atende por agendamento: a empresa se desloca até residências, comércios e condomínios para controle de baratas, formigas, cupins e roedores. As empresas abaixo declaram atendimento a Santana nos canais oficiais, com bases em outros pontos da Zona Norte ou da capital — nenhum cadastro aqui finge sede no bairro. Pergunte sobre produto usado, preparo do ambiente e garantia do serviço.',
   },
