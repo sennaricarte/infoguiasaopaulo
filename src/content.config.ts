@@ -64,6 +64,7 @@ const guias = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     imageCredit: z.string().optional(),
+    imagePosition: z.enum(['top', 'center', 'bottom']).optional(),
     categorias: z.array(z.string()).default([]),
     bairros: z.array(z.string()).default([]),
     sponsored: z.boolean().default(false),
