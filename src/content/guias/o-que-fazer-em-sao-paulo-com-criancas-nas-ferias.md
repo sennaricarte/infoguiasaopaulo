@@ -83,7 +83,6 @@ Ler "programação de férias gratuita" como "museu grátis", no Catavento e na 
 
 Datas, horários, idades e regras conferidos em 2 de janeiro de 2027 nas fontes oficiais abaixo. Revisão curta semanal durante janeiro, retirando programa encerrado. No fim de janeiro, atualizar para as férias de julho com nova conferência oficial ou converter em guia atemporal, sem data de janeiro no título, no resumo e nas perguntas frequentes. Data vencida não fica no ar como se fosse atual.
 
-Foto candidata para a etapa do PR, a confirmar visualmente antes do uso: File:Ibirapuera park.jpg, de Wilfredo Rodríguez, licença CC0 1.0 indicada na página do arquivo, com autor e licença a reconfirmar na página do Wikimedia Commons. Se a imagem não combinar com criança em parque, declarar a lacuna e não usar foto de tema errado como capa. https://commons.wikimedia.org/wiki/File:Ibirapuera_park.jpg
 
 - Secretaria Municipal de Educação, Recreio nas Férias 2027 (6 a 22/01/2027, 132 polos, idades, horários, inscrição presencial com documentos): https://educacao.sme.prefeitura.sp.gov.br/noticias/recreio-nas-ferias-esta-com-inscricoes-abertas-para-a-edicao-de-2027/page/1722/
 - Museu da Língua Portuguesa, Estação Férias (9 a 24/01/2027, terça a domingo, oficinas de 4 a 14 anos sem ingresso, espetáculo de 16/01 e show de 23/01): https://www.museudalinguaportuguesa.org.br/vem-ai-estacao-ferias-do-museu-da-lingua-portuguesa-entre-9-e-24-de-janeiro/
